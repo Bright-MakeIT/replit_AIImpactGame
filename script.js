@@ -403,6 +403,11 @@ class AISimulationGame {
                     const maxSubscribers = 1000;
                     const percentage = (this.metrics[key] / maxSubscribers) * 100;
                     chartData = [percentage, 100 - percentage];
+                } else if (key === 'stayTime') {
+                    // 플랫폼 체류 시간은 0-300분 범위
+                    const maxStayTime = 300;
+                    const percentage = (this.metrics[key] / maxStayTime) * 100;
+                    chartData = [percentage, 100 - percentage];
                 } else {
                     chartData = [this.metrics[key], 100 - this.metrics[key]];
                 }
@@ -464,6 +469,9 @@ class AISimulationGame {
                 } else if (key === 'subscribers') {
                     // 구독자 수는 명 단위로 표시
                     valueElement.textContent = Math.round(this.metrics[key]) + '명';
+                } else if (key === 'stayTime') {
+                    // 플랫폼 체류 시간은 분 단위로 표시
+                    valueElement.textContent = Math.round(this.metrics[key]) + '분';
                 } else {
                     valueElement.textContent = Math.round(this.metrics[key]);
                 }
@@ -480,6 +488,11 @@ class AISimulationGame {
                     // 구독자 수는 0-1,000 범위
                     const maxSubscribers = 1000;
                     const percentage = (this.metrics[key] / maxSubscribers) * 100;
+                    this.charts[key].data.datasets[0].data = [percentage, 100 - percentage];
+                } else if (key === 'stayTime') {
+                    // 플랫폼 체류 시간은 0-300분 범위
+                    const maxStayTime = 300;
+                    const percentage = (this.metrics[key] / maxStayTime) * 100;
                     this.charts[key].data.datasets[0].data = [percentage, 100 - percentage];
                 } else {
                     this.charts[key].data.datasets[0].data = [this.metrics[key], 100 - this.metrics[key]];
@@ -536,6 +549,9 @@ class AISimulationGame {
             } else if (metric === 'subscribers') {
                 // 구독자 수는 0-1,000 범위
                 this.metrics[metric] = Math.max(0, Math.min(1000, this.metrics[metric] + change));
+            } else if (metric === 'stayTime') {
+                // 플랫폼 체류 시간은 0-300분 범위
+                this.metrics[metric] = Math.max(0, Math.min(300, this.metrics[metric] + change));
             } else {
                 this.metrics[metric] = Math.max(0, Math.min(100, this.metrics[metric] + change));
             }

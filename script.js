@@ -398,6 +398,11 @@ class AISimulationGame {
                     const maxUsers = 3000000;
                     const percentage = (this.metrics[key] / maxUsers) * 100;
                     chartData = [percentage, 100 - percentage];
+                } else if (key === 'subscribers') {
+                    // 구독자 수는 0-1,000 범위
+                    const maxSubscribers = 1000;
+                    const percentage = (this.metrics[key] / maxSubscribers) * 100;
+                    chartData = [percentage, 100 - percentage];
                 } else {
                     chartData = [this.metrics[key], 100 - this.metrics[key]];
                 }
@@ -456,6 +461,9 @@ class AISimulationGame {
                     } else {
                         valueElement.textContent = value + '명';
                     }
+                } else if (key === 'subscribers') {
+                    // 구독자 수는 명 단위로 표시
+                    valueElement.textContent = Math.round(this.metrics[key]) + '명';
                 } else {
                     valueElement.textContent = Math.round(this.metrics[key]);
                 }
@@ -467,6 +475,11 @@ class AISimulationGame {
                     // 플랫폼 이용자 수는 0-3,000,000 범위
                     const maxUsers = 3000000;
                     const percentage = (this.metrics[key] / maxUsers) * 100;
+                    this.charts[key].data.datasets[0].data = [percentage, 100 - percentage];
+                } else if (key === 'subscribers') {
+                    // 구독자 수는 0-1,000 범위
+                    const maxSubscribers = 1000;
+                    const percentage = (this.metrics[key] / maxSubscribers) * 100;
                     this.charts[key].data.datasets[0].data = [percentage, 100 - percentage];
                 } else {
                     this.charts[key].data.datasets[0].data = [this.metrics[key], 100 - this.metrics[key]];
@@ -520,6 +533,9 @@ class AISimulationGame {
             if (metric === 'users') {
                 // 플랫폼 이용자 수는 0-3,000,000 범위
                 this.metrics[metric] = Math.max(0, Math.min(3000000, this.metrics[metric] + change));
+            } else if (metric === 'subscribers') {
+                // 구독자 수는 0-1,000 범위
+                this.metrics[metric] = Math.max(0, Math.min(1000, this.metrics[metric] + change));
             } else {
                 this.metrics[metric] = Math.max(0, Math.min(100, this.metrics[metric] + change));
             }

@@ -214,6 +214,19 @@
           "subscribers": -50,
           "sanctions": 12
         }
+      },
+      {
+        "name": "극단적 규제 요구",
+        "description": "과도한 규제와 강경한 정책을 요구하여 시민들의 반감을 초래합니다",
+        "effects": {
+          "stayTime": 0,
+          "clickRate": -5,
+          "trust": -15,
+          "users": -20,
+          "conflict": 20,
+          "subscribers": -30,
+          "sanctions": 5
+        }
       }
     ]
   },

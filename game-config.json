@@ -21,10 +21,10 @@
           "stayTime": 2,
           "clickRate": 20,
           "trust": -10,
-          "users": 12,
-          "conflict": 15,
-          "subscribers": 10,
-          "sanctions": -5
+          "users": 1,
+          "conflict": 10,
+          "subscribers": 1,
+          "sanctions": 10
         }
       },
       {
@@ -37,7 +37,7 @@
           "users": -3,
           "conflict": -10,
           "subscribers": -5,
-          "sanctions": 10
+          "sanctions": -8
         }
       },
       {

@@ -74,11 +74,11 @@
         "effects": {
           "stayTime": 5,
           "clickRate": -5,
-          "trust": 12,
+          "trust": 18,
           "users": 3,
           "conflict": -8,
           "subscribers": 8,
-          "sanctions": 5
+          "sanctions": -5
         }
       },
       {

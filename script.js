@@ -49,13 +49,13 @@ class AISimulationGame {
         
         // 초기 지표 값 설정
         this.initialMetrics = {
-            stayTime: 24,      // 플랫폼 체류 시간
-            clickRate: 50,     // 플랫폼 클릭률
-            trust: 50,         // 시민 신뢰도
-            users: 50,         // 플랫폼 이용자 수
-            conflict: 50,      // 사회적 갈등
-            subscribers: 50,   // 구독자 수
-            sanctions: 50      // 제재 건수
+            stayTime: 2,       // 플랫폼 체류 시간
+            clickRate: 0,      // 플랫폼 클릭률
+            trust: 0,          // 시민 신뢰도
+            users: 0,          // 플랫폼 이용자 수
+            conflict: 0,       // 사회적 갈등
+            subscribers: 0,    // 구독자 수
+            sanctions: 0       // 제재 건수
         };
         
         // 현재 지표 값

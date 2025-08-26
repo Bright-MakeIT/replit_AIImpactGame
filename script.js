@@ -49,7 +49,7 @@ class AISimulationGame {
         
         // 초기 지표 값 설정
         this.initialMetrics = {
-            stayTime: 50,      // 플랫폼 체류 시간
+            stayTime: 24,      // 플랫폼 체류 시간
             clickRate: 50,     // 플랫폼 클릭률
             trust: 50,         // 시민 신뢰도
             users: 50,         // 플랫폼 이용자 수

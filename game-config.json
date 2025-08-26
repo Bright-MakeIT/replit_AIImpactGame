@@ -8,7 +8,7 @@
           "stayTime": 3,
           "clickRate": 10,
           "trust": -5,
-          "users": 8,
+          "users": 80,
           "conflict": 3,
           "subscribers": 5,
           "sanctions": 0
@@ -21,7 +21,7 @@
           "stayTime": 2,
           "clickRate": 20,
           "trust": -10,
-          "users": 1,
+          "users": 10,
           "conflict": 10,
           "subscribers": 1,
           "sanctions": 10
@@ -34,7 +34,7 @@
           "stayTime": -1,
           "clickRate": -8,
           "trust": 15,
-          "users": -3,
+          "users": -30,
           "conflict": -10,
           "subscribers": -5,
           "sanctions": -8
@@ -47,7 +47,7 @@
           "stayTime": -2,
           "clickRate": 5,
           "trust": -5,
-          "users": -5,
+          "users": -50,
           "conflict": 5,
           "subscribers": 0,
           "sanctions": 0
@@ -62,7 +62,7 @@
           "stayTime": 2,
           "clickRate": 15,
           "trust": -8,
-          "users": 5,
+          "users": 50,
           "conflict": 8,
           "subscribers": 20,
           "sanctions": 0
@@ -75,7 +75,7 @@
           "stayTime": 1,
           "clickRate": -5,
           "trust": 18,
-          "users": 3,
+          "users": 30,
           "conflict": -8,
           "subscribers": 8,
           "sanctions": -20
@@ -88,7 +88,7 @@
           "stayTime": 3,
           "clickRate": 18,
           "trust": -15,
-          "users": 8,
+          "users": 80,
           "conflict": 20,
           "subscribers": 15,
           "sanctions": 30
@@ -101,7 +101,7 @@
           "stayTime": 2,
           "clickRate": 8,
           "trust": 5,
-          "users": 5,
+          "users": 50,
           "conflict": -3,
           "subscribers": 12,
           "sanctions": 0
@@ -116,7 +116,7 @@
           "stayTime": -2,
           "clickRate": -12,
           "trust": 8,
-          "users": -8,
+          "users": -80,
           "conflict": -15,
           "subscribers": -10,
           "sanctions": 25
@@ -129,7 +129,7 @@
           "stayTime": -1,
           "clickRate": -3,
           "trust": 5,
-          "users": -2,
+          "users": -20,
           "conflict": -5,
           "subscribers": -3,
           "sanctions": 8
@@ -155,7 +155,7 @@
           "stayTime": 1,
           "clickRate": 5,
           "trust": 3,
-          "users": 8,
+          "users": 80,
           "conflict": 0,
           "subscribers": 5,
           "sanctions": 0
@@ -170,7 +170,7 @@
           "stayTime": -1,
           "clickRate": -8,
           "trust": 12,
-          "users": -3,
+          "users": -30,
           "conflict": -8,
           "subscribers": -5,
           "sanctions": 8
@@ -183,7 +183,7 @@
           "stayTime": -2,
           "clickRate": -5,
           "trust": 8,
-          "users": -5,
+          "users": -50,
           "conflict": 5,
           "subscribers": -3,
           "sanctions": 15
@@ -196,7 +196,7 @@
           "stayTime": -1,
           "clickRate": -3,
           "trust": 15,
-          "users": -2,
+          "users": -20,
           "conflict": -12,
           "subscribers": 0,
           "sanctions": 10
@@ -209,7 +209,7 @@
           "stayTime": -1,
           "clickRate": -8,
           "trust": 10,
-          "users": -3,
+          "users": -30,
           "conflict": 3,
           "subscribers": -5,
           "sanctions": 12

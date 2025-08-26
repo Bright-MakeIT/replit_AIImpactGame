@@ -52,7 +52,7 @@ class AISimulationGame {
             stayTime: 2,       // 플랫폼 체류 시간
             clickRate: 0,      // 플랫폼 클릭률
             trust: 0,          // 시민 신뢰도
-            users: 0,          // 플랫폼 이용자 수
+            users: 1000,       // 플랫폼 이용자 수 (중간값: 1000명)
             conflict: 0,       // 사회적 갈등
             subscribers: 0,    // 구독자 수
             sanctions: 0       // 제재 건수
@@ -392,11 +392,21 @@ class AISimulationGame {
             if (canvas) {
                 const ctx = canvas.getContext('2d');
                 
+                let chartData;
+                if (key === 'users') {
+                    // 플랫폼 이용자 수는 0-3,000,000 범위
+                    const maxUsers = 3000000;
+                    const percentage = (this.metrics[key] / maxUsers) * 100;
+                    chartData = [percentage, 100 - percentage];
+                } else {
+                    chartData = [this.metrics[key], 100 - this.metrics[key]];
+                }
+
                 this.charts[key] = new Chart(ctx, {
                     type: 'doughnut',
                     data: {
                         datasets: [{
-                            data: [this.metrics[key], 100 - this.metrics[key]],
+                            data: chartData,
                             backgroundColor: [chartColors[index], '#e2e8f0'],
                             borderWidth: 0
                         }]
@@ -436,12 +446,31 @@ class AISimulationGame {
         Object.keys(this.metrics).forEach(key => {
             const valueElement = document.getElementById(`value-${key.replace(/([A-Z])/g, '-$1').toLowerCase()}`);
             if (valueElement) {
-                valueElement.textContent = Math.round(this.metrics[key]);
+                if (key === 'users') {
+                    // 플랫폼 이용자 수는 천 단위로 표시
+                    const value = Math.round(this.metrics[key]);
+                    if (value >= 1000000) {
+                        valueElement.textContent = (value / 1000000).toFixed(1) + '백만명';
+                    } else if (value >= 1000) {
+                        valueElement.textContent = (value / 1000).toFixed(1) + '천명';
+                    } else {
+                        valueElement.textContent = value + '명';
+                    }
+                } else {
+                    valueElement.textContent = Math.round(this.metrics[key]);
+                }
             }
             
             // 차트 업데이트
             if (this.charts[key]) {
-                this.charts[key].data.datasets[0].data = [this.metrics[key], 100 - this.metrics[key]];
+                if (key === 'users') {
+                    // 플랫폼 이용자 수는 0-3,000,000 범위
+                    const maxUsers = 3000000;
+                    const percentage = (this.metrics[key] / maxUsers) * 100;
+                    this.charts[key].data.datasets[0].data = [percentage, 100 - percentage];
+                } else {
+                    this.charts[key].data.datasets[0].data = [this.metrics[key], 100 - this.metrics[key]];
+                }
                 this.charts[key].update('none');
             }
         });
@@ -488,7 +517,12 @@ class AISimulationGame {
         const changes = {};
         Object.keys(action.effects).forEach(metric => {
             const change = action.effects[metric];
-            this.metrics[metric] = Math.max(0, Math.min(100, this.metrics[metric] + change));
+            if (metric === 'users') {
+                // 플랫폼 이용자 수는 0-3,000,000 범위
+                this.metrics[metric] = Math.max(0, Math.min(3000000, this.metrics[metric] + change));
+            } else {
+                this.metrics[metric] = Math.max(0, Math.min(100, this.metrics[metric] + change));
+            }
             if (change !== 0) {
                 changes[metric] = change;
             }

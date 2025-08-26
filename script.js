@@ -691,13 +691,33 @@ class AISimulationGame {
             sanctions: '제재 건수'
         };
         
+        // 지표별 최댓값 정의
+        const maxValues = {
+            stayTime: 300,      // 300분
+            clickRate: 100,     // 100점
+            trust: 100,         // 100점
+            users: 3000000,     // 300만명
+            conflict: 100,      // 100점
+            subscribers: 1000,  // 1000명
+            sanctions: 100      // 100건
+        };
+        
+        // 각 지표를 100점 기준으로 정규화
+        const normalizedCurrentMetrics = Object.keys(this.metrics).map(key => {
+            return (this.metrics[key] / maxValues[key]) * 100;
+        });
+        
+        const normalizedInitialMetrics = Object.keys(this.initialMetrics).map(key => {
+            return (this.initialMetrics[key] / maxValues[key]) * 100;
+        });
+        
         new Chart(ctx, {
             type: 'radar',
             data: {
                 labels: Object.values(metricNames),
                 datasets: [{
                     label: '최종 결과',
-                    data: Object.values(this.metrics),
+                    data: normalizedCurrentMetrics,
                     borderColor: '#667eea',
                     backgroundColor: 'rgba(102, 126, 234, 0.2)',
                     pointBackgroundColor: '#667eea',
@@ -706,7 +726,7 @@ class AISimulationGame {
                     pointHoverBorderColor: '#667eea'
                 }, {
                     label: '초기 상태',
-                    data: Object.values(this.initialMetrics),
+                    data: normalizedInitialMetrics,
                     borderColor: '#e2e8f0',
                     backgroundColor: 'rgba(226, 232, 240, 0.1)',
                     pointBackgroundColor: '#e2e8f0',
@@ -738,10 +758,26 @@ class AISimulationGame {
     generateEvaluationMessage() {
         const container = document.getElementById('evaluation-message');
         
+        // 지표별 최댓값 정의
+        const maxValues = {
+            stayTime: 300,      // 300분
+            clickRate: 100,     // 100점
+            trust: 100,         // 100점
+            users: 3000000,     // 300만명
+            conflict: 100,      // 100점
+            subscribers: 1000,  // 1000명
+            sanctions: 100      // 100건
+        };
+        
+        // 정규화된 지표로 평균 계산
+        const normalizedMetrics = Object.keys(this.metrics).map(key => {
+            return (this.metrics[key] / maxValues[key]) * 100;
+        });
+        
         // 지표 분석
         const trust = this.metrics.trust;
         const conflict = this.metrics.conflict;
-        const avgMetric = Object.values(this.metrics).reduce((a, b) => a + b, 0) / Object.values(this.metrics).length;
+        const avgMetric = normalizedMetrics.reduce((a, b) => a + b, 0) / normalizedMetrics.length;
         
         let evaluation;
         
@@ -782,17 +818,28 @@ class AISimulationGame {
             sanctions: '제재 건수'
         };
         
-        let maxValue = 0;
+        const maxValues = {
+            stayTime: 300,      // 300분
+            clickRate: 100,     // 100점
+            trust: 100,         // 100점
+            users: 3000000,     // 300만명
+            conflict: 100,      // 100점
+            subscribers: 1000,  // 1000명
+            sanctions: 100      // 100건
+        };
+        
+        let maxNormalizedValue = 0;
         let maxMetric = '';
         
         Object.keys(this.metrics).forEach(key => {
-            if (this.metrics[key] > maxValue) {
-                maxValue = this.metrics[key];
+            const normalizedValue = (this.metrics[key] / maxValues[key]) * 100;
+            if (normalizedValue > maxNormalizedValue) {
+                maxNormalizedValue = normalizedValue;
                 maxMetric = key;
             }
         });
         
-        return `${metricNames[maxMetric]} (${Math.round(maxValue)}점)`;
+        return `${metricNames[maxMetric]} (${Math.round(maxNormalizedValue)}점)`;
     }
     
     getLowestMetric() {
@@ -806,17 +853,28 @@ class AISimulationGame {
             sanctions: '제재 건수'
         };
         
-        let minValue = 100;
+        const maxValues = {
+            stayTime: 300,      // 300분
+            clickRate: 100,     // 100점
+            trust: 100,         // 100점
+            users: 3000000,     // 300만명
+            conflict: 100,      // 100점
+            subscribers: 1000,  // 1000명
+            sanctions: 100      // 100건
+        };
+        
+        let minNormalizedValue = 100;
         let minMetric = '';
         
         Object.keys(this.metrics).forEach(key => {
-            if (this.metrics[key] < minValue) {
-                minValue = this.metrics[key];
+            const normalizedValue = (this.metrics[key] / maxValues[key]) * 100;
+            if (normalizedValue < minNormalizedValue) {
+                minNormalizedValue = normalizedValue;
                 minMetric = key;
             }
         });
         
-        return `${metricNames[minMetric]} (${Math.round(minValue)}점)`;
+        return `${metricNames[minMetric]} (${Math.round(minNormalizedValue)}점)`;
     }
     
     /**

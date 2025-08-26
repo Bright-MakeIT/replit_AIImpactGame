@@ -52,7 +52,7 @@ class AISimulationGame {
             stayTime: 2,       // 플랫폼 체류 시간
             clickRate: 0,      // 플랫폼 클릭률
             trust: 0,          // 시민 신뢰도
-            users: 1000,       // 플랫폼 이용자 수 (중간값: 1000명)
+            users: 0,          // 플랫폼 이용자 수 (초기값: 0명)
             conflict: 0,       // 사회적 갈등
             subscribers: 0,    // 구독자 수
             sanctions: 0       // 제재 건수

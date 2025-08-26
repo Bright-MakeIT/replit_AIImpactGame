@@ -10,7 +10,7 @@
           "trust": -5,
           "users": 80,
           "conflict": 3,
-          "subscribers": 5,
+          "subscribers": 50,
           "sanctions": 0
         }
       },
@@ -23,7 +23,7 @@
           "trust": -10,
           "users": 10,
           "conflict": 10,
-          "subscribers": 1,
+          "subscribers": 10,
           "sanctions": 10
         }
       },
@@ -36,7 +36,7 @@
           "trust": 15,
           "users": -30,
           "conflict": -10,
-          "subscribers": -5,
+          "subscribers": -50,
           "sanctions": -8
         }
       },
@@ -64,7 +64,7 @@
           "trust": -8,
           "users": 50,
           "conflict": 8,
-          "subscribers": 20,
+          "subscribers": 200,
           "sanctions": 0
         }
       },
@@ -77,7 +77,7 @@
           "trust": 18,
           "users": 30,
           "conflict": -8,
-          "subscribers": 8,
+          "subscribers": 80,
           "sanctions": -20
         }
       },
@@ -90,7 +90,7 @@
           "trust": -15,
           "users": 80,
           "conflict": 20,
-          "subscribers": 15,
+          "subscribers": 150,
           "sanctions": 30
         }
       },
@@ -103,7 +103,7 @@
           "trust": 5,
           "users": 50,
           "conflict": -3,
-          "subscribers": 12,
+          "subscribers": 120,
           "sanctions": 0
         }
       }
@@ -118,7 +118,7 @@
           "trust": 8,
           "users": -80,
           "conflict": -15,
-          "subscribers": -10,
+          "subscribers": -100,
           "sanctions": 25
         }
       },
@@ -131,7 +131,7 @@
           "trust": 5,
           "users": -20,
           "conflict": -5,
-          "subscribers": -3,
+          "subscribers": -30,
           "sanctions": 8
         }
       },
@@ -157,7 +157,7 @@
           "trust": 3,
           "users": 80,
           "conflict": 0,
-          "subscribers": 5,
+          "subscribers": 50,
           "sanctions": 0
         }
       }
@@ -172,7 +172,7 @@
           "trust": 12,
           "users": -30,
           "conflict": -8,
-          "subscribers": -5,
+          "subscribers": -50,
           "sanctions": 8
         }
       },
@@ -185,7 +185,7 @@
           "trust": 8,
           "users": -50,
           "conflict": 5,
-          "subscribers": -3,
+          "subscribers": -30,
           "sanctions": 15
         }
       },
@@ -211,7 +211,7 @@
           "trust": 10,
           "users": -30,
           "conflict": 3,
-          "subscribers": -5,
+          "subscribers": -50,
           "sanctions": 12
         }
       }

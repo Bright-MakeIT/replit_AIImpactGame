@@ -147,10 +147,41 @@
                         </div>
                     </div>
                 </div>
+                <div class="settings-section">
+                    <h3>추가 옵션</h3>
+                    <button id="advanced-settings-btn" class="btn btn-advanced" onclick="game.showAdvancedSettings()">
+                        <i class="fas fa-tools"></i> 고급 설정 (행동 효과 조정)
+                    </button>
+                </div>
                 <div class="modal-actions">
                     <button id="save-settings" class="btn btn-primary">설정 저장</button>
                     <button id="reset-settings" class="btn btn-secondary">기본값 복원</button>
                     <button id="close-settings" class="btn btn-secondary">닫기</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Settings Modal -->
+        <div class="modal" id="advanced-settings-modal">
+            <div class="modal-content advanced-modal">
+                <h2><i class="fas fa-tools"></i> 고급 설정 - 행동 효과 조정</h2>
+                <div class="advanced-settings-container">
+                    <div class="role-tabs">
+                        <button class="tab-btn active" data-role="platform_operator">플랫폼 운영자</button>
+                        <button class="tab-btn" data-role="creator">크리에이터</button>
+                        <button class="tab-btn" data-role="government_official">공무원</button>
+                        <button class="tab-btn" data-role="citizen_activist">시민 활동가</button>
+                    </div>
+                    <div class="advanced-content">
+                        <div id="advanced-actions-container">
+                            <!-- Actions will be dynamically loaded -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="save-advanced-settings" class="btn btn-primary">변경사항 저장</button>
+                    <button id="reset-advanced-settings" class="btn btn-warning">기본값 복원</button>
+                    <button id="close-advanced-settings" class="btn btn-secondary">닫기</button>
                 </div>
             </div>
         </div>

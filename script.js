@@ -981,6 +981,155 @@ class AISimulationGame {
     }
     
     /**
+     * 고급 설정 모달 표시
+     */
+    showAdvancedSettings() {
+        this.hideModal('settings-modal');
+        this.showModal('advanced-settings-modal');
+        this.initializeAdvancedSettings();
+    }
+    
+    /**
+     * 고급 설정 초기화
+     */
+    initializeAdvancedSettings() {
+        // 탭 이벤트 설정
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                this.loadAdvancedRoleActions(e.target.dataset.role);
+            });
+        });
+        
+        // 버튼 이벤트 설정
+        document.getElementById('save-advanced-settings').onclick = () => this.saveAdvancedSettings();
+        document.getElementById('reset-advanced-settings').onclick = () => this.resetAdvancedSettings();
+        document.getElementById('close-advanced-settings').onclick = () => {
+            this.hideModal('advanced-settings-modal');
+            this.showModal('settings-modal');
+        };
+        
+        // 기본적으로 플랫폼 운영자 탭 로드
+        this.loadAdvancedRoleActions('platform_operator');
+    }
+    
+    /**
+     * 역할별 행동 로드
+     */
+    loadAdvancedRoleActions(role) {
+        const container = document.getElementById('advanced-actions-container');
+        const actions = this.gameConfig.actions[role];
+        
+        if (!actions) {
+            container.innerHTML = '<p>해당 역할의 행동을 찾을 수 없습니다.</p>';
+            return;
+        }
+        
+        const roleNames = {
+            platform_operator: '플랫폼 운영자',
+            creator: '크리에이터',
+            government_official: '공무원',
+            citizen_activist: '시민 활동가'
+        };
+        
+        const metricNames = {
+            stayTime: '플랫폼 체류 시간',
+            clickRate: '플랫폼 클릭률', 
+            trust: '시민 신뢰도',
+            users: '플랫폼 이용자 수',
+            conflict: '사회적 갈등',
+            subscribers: '구독자 수',
+            sanctions: '제재 건수'
+        };
+        
+        let html = `<h3>${roleNames[role]} 행동 효과 설정</h3>`;
+        
+        actions.forEach((action, index) => {
+            html += `
+                <div class="action-editor" data-role="${role}" data-index="${index}">
+                    <h4>${action.name}</h4>
+                    <p>${action.description}</p>
+                    <div class="effects-grid">
+            `;
+            
+            Object.entries(action.effects).forEach(([metric, value]) => {
+                html += `
+                    <div class="effect-item">
+                        <label>${metricNames[metric] || metric}</label>
+                        <input type="number" 
+                               data-metric="${metric}"
+                               value="${value}"
+                               step="1">
+                    </div>
+                `;
+            });
+            
+            html += `
+                    </div>
+                </div>
+            `;
+        });
+        
+        container.innerHTML = html;
+    }
+    
+    /**
+     * 고급 설정 저장
+     */
+    saveAdvancedSettings() {
+        const editors = document.querySelectorAll('.action-editor');
+        
+        editors.forEach(editor => {
+            const role = editor.dataset.role;
+            const index = parseInt(editor.dataset.index);
+            const inputs = editor.querySelectorAll('input[data-metric]');
+            
+            inputs.forEach(input => {
+                const metric = input.dataset.metric;
+                const value = parseInt(input.value) || 0;
+                this.gameConfig.actions[role][index].effects[metric] = value;
+            });
+        });
+        
+        // localStorage에 저장
+        localStorage.setItem('gameConfig', JSON.stringify(this.gameConfig));
+        
+        alert('고급 설정이 저장되었습니다!');
+        this.hideModal('advanced-settings-modal');
+        this.showModal('settings-modal');
+    }
+    
+    /**
+     * 고급 설정 초기화
+     */
+    async resetAdvancedSettings() {
+        if (confirm('모든 행동 효과를 기본값으로 되돌리시겠습니까?')) {
+            try {
+                // 원본 설정 파일 다시 로드
+                const response = await fetch('game-config.json');
+                const originalConfig = await response.json();
+                this.gameConfig.actions = originalConfig.actions;
+                
+                // localStorage 업데이트
+                localStorage.setItem('gameConfig', JSON.stringify(this.gameConfig));
+                
+                // 현재 탭 다시 로드
+                const activeTab = document.querySelector('.tab-btn.active');
+                if (activeTab) {
+                    this.loadAdvancedRoleActions(activeTab.dataset.role);
+                }
+                
+                alert('기본값으로 복원되었습니다!');
+            } catch (error) {
+                console.error('설정 복원 중 오류:', error);
+                alert('설정 복원에 실패했습니다.');
+            }
+        }
+    }
+    
+    /**
      * 로딩 화면 표시
      */
     showLoading() {

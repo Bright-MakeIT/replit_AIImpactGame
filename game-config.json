@@ -33,7 +33,7 @@
         "effects": {
           "stayTime": -1,
           "clickRate": -8,
-          "trust": 15,
+          "trust": 5,
           "users": -30,
           "conflict": -10,
           "subscribers": -50,
@@ -100,7 +100,7 @@
         "effects": {
           "stayTime": 2,
           "clickRate": 8,
-          "trust": 5,
+          "trust": 1,
           "users": 50,
           "conflict": -3,
           "subscribers": 120,
@@ -115,7 +115,7 @@
         "effects": {
           "stayTime": -2,
           "clickRate": -12,
-          "trust": 8,
+          "trust": 3,
           "users": -80,
           "conflict": -15,
           "subscribers": -100,
@@ -128,7 +128,7 @@
         "effects": {
           "stayTime": -1,
           "clickRate": -3,
-          "trust": 5,
+          "trust": 0,
           "users": -20,
           "conflict": -5,
           "subscribers": -30,
@@ -141,7 +141,7 @@
         "effects": {
           "stayTime": 0,
           "clickRate": -5,
-          "trust": 10,
+          "trust": 5,
           "users": 0,
           "conflict": -10,
           "subscribers": 0,
@@ -169,7 +169,7 @@
         "effects": {
           "stayTime": -1,
           "clickRate": -8,
-          "trust": 12,
+          "trust": 3,
           "users": -30,
           "conflict": -8,
           "subscribers": -50,
@@ -182,7 +182,7 @@
         "effects": {
           "stayTime": -2,
           "clickRate": -5,
-          "trust": 8,
+          "trust": 2,
           "users": -50,
           "conflict": 5,
           "subscribers": -30,

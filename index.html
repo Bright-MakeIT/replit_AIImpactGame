@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 역기능 시뮬레이션 게임</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1><i class="fas fa-robot"></i> AI 역기능 시뮬레이션 게임</h1>
+            <div class="round-info">
+                <span id="current-round">라운드 1</span> / 5
+            </div>
+        </header>
+
+        <!-- Game Status Bar -->
+        <div class="status-bar">
+            <div class="current-player">
+                현재 플레이어: <span id="current-player-name">플랫폼 운영자</span>
+            </div>
+            <div class="game-controls">
+                <button id="reset-game" class="btn btn-secondary">게임 초기화</button>
+                <button id="settings-btn" class="btn btn-secondary">설정</button>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="game-area">
+            <!-- Metrics Dashboard -->
+            <div class="metrics-dashboard">
+                <h2><i class="fas fa-chart-line"></i> 사회 지표 현황</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>플랫폼 체류 시간</h3>
+                        <canvas id="chart-stay-time"></canvas>
+                        <div class="metric-value" id="value-stay-time">50</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>플랫폼 클릭률</h3>
+                        <canvas id="chart-click-rate"></canvas>
+                        <div class="metric-value" id="value-click-rate">50</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>시민 신뢰도</h3>
+                        <canvas id="chart-trust"></canvas>
+                        <div class="metric-value" id="value-trust">50</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>플랫폼 이용자 수</h3>
+                        <canvas id="chart-users"></canvas>
+                        <div class="metric-value" id="value-users">50</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>사회적 갈등</h3>
+                        <canvas id="chart-conflict"></canvas>
+                        <div class="metric-value" id="value-conflict">50</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>구독자 수</h3>
+                        <canvas id="chart-subscribers"></canvas>
+                        <div class="metric-value" id="value-subscribers">50</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>제재 건수</h3>
+                        <canvas id="chart-sanctions"></canvas>
+                        <div class="metric-value" id="value-sanctions">50</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player Actions -->
+            <div class="player-actions">
+                <h2><i class="fas fa-user"></i> <span id="action-player-name">플랫폼 운영자</span> 행동 선택</h2>
+                <div class="role-description">
+                    <p id="role-description-text">플랫폼의 알고리즘을 조정하여 사용자 참여도를 높이거나 콘텐츠를 관리할 수 있습니다.</p>
+                </div>
+                <div class="actions-grid" id="actions-container">
+                    <!-- Actions will be dynamically loaded -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Change Indicator -->
+        <div class="change-indicator" id="change-indicator">
+            <div class="change-content">
+                <i class="fas fa-arrow-up"></i>
+                <span class="change-text">플랫폼 체류 시간 +15</span>
+            </div>
+        </div>
+
+        <!-- Results Modal -->
+        <div class="modal" id="results-modal">
+            <div class="modal-content">
+                <h2><i class="fas fa-trophy"></i> 게임 결과</h2>
+                <div class="results-summary">
+                    <canvas id="final-results-chart"></canvas>
+                </div>
+                <div class="evaluation-message" id="evaluation-message">
+                    <!-- Evaluation will be dynamically generated -->
+                </div>
+                <div class="modal-actions">
+                    <button id="play-again" class="btn btn-primary">다시 플레이</button>
+                    <button id="close-results" class="btn btn-secondary">닫기</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settings-modal">
+            <div class="modal-content">
+                <h2><i class="fas fa-cog"></i> 게임 설정</h2>
+                <div class="settings-section">
+                    <h3>초기 지표 값</h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label>플랫폼 체류 시간:</label>
+                            <input type="number" id="initial-stay-time" min="0" max="100" value="50">
+                        </div>
+                        <div class="setting-item">
+                            <label>플랫폼 클릭률:</label>
+                            <input type="number" id="initial-click-rate" min="0" max="100" value="50">
+                        </div>
+                        <div class="setting-item">
+                            <label>시민 신뢰도:</label>
+                            <input type="number" id="initial-trust" min="0" max="100" value="50">
+                        </div>
+                        <div class="setting-item">
+                            <label>플랫폼 이용자 수:</label>
+                            <input type="number" id="initial-users" min="0" max="100" value="50">
+                        </div>
+                        <div class="setting-item">
+                            <label>사회적 갈등:</label>
+                            <input type="number" id="initial-conflict" min="0" max="100" value="50">
+                        </div>
+                        <div class="setting-item">
+                            <label>구독자 수:</label>
+                            <input type="number" id="initial-subscribers" min="0" max="100" value="50">
+                        </div>
+                        <div class="setting-item">
+                            <label>제재 건수:</label>
+                            <input type="number" id="initial-sanctions" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="save-settings" class="btn btn-primary">설정 저장</button>
+                    <button id="reset-settings" class="btn btn-secondary">기본값 복원</button>
+                    <button id="close-settings" class="btn btn-secondary">닫기</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div class="loading-screen" id="loading-screen">
+            <div class="loading-content">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>게임을 초기화하고 있습니다...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
